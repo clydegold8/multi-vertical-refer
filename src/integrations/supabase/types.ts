@@ -82,6 +82,7 @@ export type Database = {
           id: string
           name: string | null
           referral_code: string
+          referred_by: string | null
           role: Database["public"]["Enums"]["app_role"]
           updated_at: string
           vertical_id: string | null
@@ -93,6 +94,7 @@ export type Database = {
           id: string
           name?: string | null
           referral_code?: string
+          referred_by?: string | null
           role?: Database["public"]["Enums"]["app_role"]
           updated_at?: string
           vertical_id?: string | null
@@ -104,6 +106,7 @@ export type Database = {
           id?: string
           name?: string | null
           referral_code?: string
+          referred_by?: string | null
           role?: Database["public"]["Enums"]["app_role"]
           updated_at?: string
           vertical_id?: string | null
@@ -318,18 +321,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      generate_referral_code: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
+      generate_referral_code: { Args: never; Returns: string }
       get_current_user_role: {
-        Args: Record<PropertyKey, never>
+        Args: never
         Returns: Database["public"]["Enums"]["app_role"]
       }
-      get_current_user_vertical: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
+      get_current_user_vertical: { Args: never; Returns: string }
     }
     Enums: {
       app_role: "customer" | "admin"
